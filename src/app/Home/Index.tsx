@@ -10,9 +10,34 @@ export default function Home() {
   const [timeA, setTimeA] = useState(0)
   const [timeB, setTimeB] = useState(0)
 
-  function atualizarPlacar(time: string, valor:number){
-    if(time.toLowerCase() === 'a')
-      setTimeA(timeA + valor)
+  // function atualizarPlacar(time: string, valor:number){
+  //   if(time.toLowerCase() === 'a')
+  //     setTimeA(timeA + valor)
+  //   if(time.toLowerCase() === 'b')
+  //     setTimeB(timeB + valor)
+  // }
+
+  function atualizarPlacar(time: string, valor: number) {
+  if (time.toLowerCase() === 'a') {
+    const novoValor = timeA + valor
+
+    if (novoValor >= 0 && novoValor <= 12) {
+      setTimeA(novoValor)
+    }
+  }
+
+  if (time.toLowerCase() === 'b') {
+    const novoValor = timeB + valor
+
+    if (novoValor >= 0 && novoValor <= 12) {
+      setTimeB(novoValor)
+    }
+  }
+}
+
+  function limparPlacar() {
+    setTimeA(0)
+    setTimeB(0)
   }
 
 
@@ -21,29 +46,39 @@ export default function Home() {
       <Text style={styles.texto}>Team A x Team B</Text>
       <View style={styles.row}>
         <Input value={timeA.toString()} readOnly />
-        <Input value='0' readOnly/>
+        <Input value={timeB.toString()} readOnly/>
         </View>
         <View style={styles.row}>
       <Button titulo="+3" opacidade={0}
       onPress={() => atualizarPlacar('a', 3)}
       />
       <Button titulo="+3" opacidade={1} 
-      onPress={() => atualizarPlacar('a', 3)}
+      onPress={() => atualizarPlacar('b', 3)}
       />
       </View>
 
       <View style={styles.row}>
-      <Button titulo="+1" opacidade={0.9}/>
-      <Button titulo="+1" opacidade={0.9}/>
+      <Button titulo="+1" opacidade={0.9}
+      onPress={() => atualizarPlacar('a', 1)}
+      />
+      <Button titulo="+1" opacidade={0.9}
+      onPress={() => atualizarPlacar('b', 1)}
+      />
       </View>
 
       <View style={styles.row}>
-      <Button titulo="-1" opacidade={0.3}/>
-      <Button titulo="-1" opacidade={0.1}/>
+      <Button titulo="-1" opacidade={0.3}
+      onPress={() => atualizarPlacar('a', -1)}
+      />
+      <Button titulo="-1" opacidade={0.1}
+      onPress={() => atualizarPlacar('b', -1)}
+      />
       </View>
 
       <View style={[styles.row, {paddingTop: 32}]}>
-      <Button titulo="+3" opacidade={0.7}/>
+      <Button titulo="Limpar Placar" opacidade={0.7}
+      onPress={() => limparPlacar()}
+      />
       </View>
 
     </View>
